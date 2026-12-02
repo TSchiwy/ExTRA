@@ -537,17 +537,7 @@ def L_hip_rigorous(planet_mas,sss_corr,hip_iad,sss_hip,cpo_gaia,sss_gaia,Sepoch=
     # the first two entries of sss_gaia are the SHIFTS to the comparison point !
     sss_lpc=sss_gaia+sss_corr
 
-    alpha_deg,delta_deg=sss_hip
-    alpha=np.radians(alpha_deg)
-    delta=np.radians(delta_deg)
-
-    e=np.array([-0.401,-1.138,+0.335]) #+-0.004
-    M = np.array([
-    [-np.sin(delta)*np.cos(alpha), -np.sin(delta)*np.sin(alpha), np.cos(delta)],
-    [ np.sin(alpha),               np.cos(alpha),                0           ]
-])
-
-    s_a,s_d = M @ e
+    
 
     
     #timestamps from data
@@ -559,12 +549,12 @@ def L_hip_rigorous(planet_mas,sss_corr,hip_iad,sss_hip,cpo_gaia,sss_gaia,Sepoch=
     xi_g,eta_g,plx_g,t_ltd=propagate_lpc(sss_lpc,cpo_gaia,t_JD,v_rad=v_rad,Sepoch=Sepoch)
     x_sum,y_sum=orbit_total(planet_mas,t_ltd)
 
-    cpo_hip=hip_sss[:2]
+    cpo_hip=sss_hip[:2]
     xi_h,eta_h=gaia_lpc_to_hip_lpc(xi_g+x_sum, eta_g+y_sum ,cpo_gaia, cpo_hip)
 
     #print(xi_h,eta_h)
     
-    res_final=A8-(A3*xi_h+A4*eta_h)-plx_g*A5 -A3*s_a -A4*s_d
+    res_final=A8-(A3*xi_h+A4*eta_h)-plx_g*A5 
 
 
     
